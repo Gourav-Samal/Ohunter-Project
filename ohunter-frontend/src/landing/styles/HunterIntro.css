@@ -1,0 +1,397 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap");
+
+.hunter-intro-route {
+    position: relative;
+}
+
+.hunter-intro-overlay {
+    position: fixed;
+    inset: var(--navbar-height, 64px) 0 0;
+    z-index: 40;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background:
+            radial-gradient(circle at 50% 34%, rgba(59, 130, 246, 0.16), transparent 22%),
+            linear-gradient(180deg, rgba(6, 12, 25, 0.84), rgba(4, 8, 18, 0.96));
+    backdrop-filter: blur(14px);
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+    transition:
+            opacity 420ms ease,
+            transform 420ms ease,
+            filter 420ms ease;
+    isolation: isolate;
+}
+
+.hunter-intro-overlay.is-exiting {
+    opacity: 0;
+    transform: scale(1.02);
+    filter: blur(12px);
+}
+
+.hunter-intro-grid,
+.hunter-intro-particles {
+    position: absolute;
+    inset: 0;
+}
+
+.hunter-intro-grid {
+    background-image:
+            linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 58px 58px;
+    mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.08));
+    opacity: 0.34;
+    animation: hunterGridDrift 18s linear infinite;
+}
+
+.hunter-intro-beam,
+.hunter-intro-orb,
+.hunter-intro-line {
+    position: absolute;
+    pointer-events: none;
+}
+
+.hunter-intro-beam {
+    top: -16%;
+    width: 24vw;
+    max-width: 360px;
+    min-width: 220px;
+    height: 136%;
+    opacity: 0.24;
+    filter: blur(12px);
+}
+
+.hunter-intro-beam-left {
+    left: 10%;
+    background: linear-gradient(180deg, rgba(96, 165, 250, 0.32), rgba(96, 165, 250, 0));
+    transform: skewX(-16deg);
+    animation: hunterBeamFloat 8.2s ease-in-out infinite;
+}
+
+.hunter-intro-beam-right {
+    right: 10%;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.26), rgba(34, 211, 238, 0));
+    transform: skewX(16deg);
+    animation: hunterBeamFloat 8.8s ease-in-out infinite reverse;
+}
+
+.hunter-intro-orb {
+    border-radius: 999px;
+    filter: blur(90px);
+    opacity: 0.28;
+}
+
+.hunter-intro-orb-one {
+    width: 320px;
+    height: 320px;
+    left: 8%;
+    top: 12%;
+    background: rgba(59, 130, 246, 0.56);
+    animation: hunterOrbFloat 10s ease-in-out infinite;
+}
+
+.hunter-intro-orb-two {
+    width: 360px;
+    height: 360px;
+    right: 6%;
+    bottom: 10%;
+    background: rgba(14, 165, 233, 0.34);
+    animation: hunterOrbFloat 12s ease-in-out infinite reverse;
+}
+
+.hunter-intro-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(125, 168, 255, 0.82), transparent);
+    opacity: 0.42;
+}
+
+.hunter-intro-line-one {
+    top: 28%;
+    left: 10%;
+    width: 80%;
+    animation: hunterLinePulse 3.2s ease-in-out infinite;
+}
+
+.hunter-intro-line-two {
+    bottom: 24%;
+    left: 18%;
+    width: 64%;
+    animation: hunterLinePulse 3.8s ease-in-out infinite reverse;
+}
+
+.hunter-intro-particle {
+    position: absolute;
+    left: var(--particle-left);
+    top: var(--particle-top);
+    width: var(--particle-size);
+    height: var(--particle-size);
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(191, 219, 254, 0.96), rgba(96, 165, 250, 0.54) 62%, transparent 72%);
+    box-shadow: 0 0 18px rgba(96, 165, 250, 0.42);
+    animation: hunterParticleFloat var(--particle-duration) ease-in-out infinite;
+    animation-delay: var(--particle-delay);
+}
+
+.hunter-intro-skip {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    z-index: 2;
+    min-height: 40px;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    background: rgba(10, 15, 30, 0.72);
+    color: #f8fafc;
+    cursor: pointer;
+    transition:
+            transform 200ms ease,
+            border-color 200ms ease,
+            background-color 200ms ease;
+}
+
+.hunter-intro-skip:hover {
+    transform: translateY(-1px);
+    border-color: rgba(96, 165, 250, 0.38);
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.hunter-intro-content {
+    position: relative;
+    z-index: 1;
+    width: min(760px, 100%);
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.hunter-intro-kicker {
+    color: #93c5fd;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    animation: hunterFadeIn 500ms ease both;
+}
+
+.hunter-logo-script {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.45rem, 1vw, 0.9rem);
+    padding: 0.4rem 0 1.25rem;
+}
+
+.hunter-logo-letter {
+    position: relative;
+    font-family: "Caveat", cursive;
+    font-size: clamp(4rem, 10vw, 7.4rem);
+    line-height: 1;
+    color: #eef6ff;
+    text-shadow:
+            0 0 24px rgba(96, 165, 250, 0.38),
+            0 0 52px rgba(59, 130, 246, 0.22);
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(12px) scale(0.9);
+    animation: hunterWriteLetter 540ms cubic-bezier(.2,.82,.2,1) forwards;
+    animation-delay: var(--letter-delay);
+}
+
+.hunter-logo-trail {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 0;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0), rgba(96, 165, 250, 0.96), rgba(125, 211, 252, 0.94), rgba(59, 130, 246, 0));
+    box-shadow:
+            0 0 18px rgba(96, 165, 250, 0.72),
+            0 0 32px rgba(59, 130, 246, 0.44);
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: hunterTrailWrite 1.7s cubic-bezier(.2,.82,.2,1) 0.18s forwards;
+}
+
+.hunter-intro-tagline {
+    margin: 0;
+    color: #f8fafc;
+}
+
+.hunter-intro-tagline-primary {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    opacity: 0;
+    animation: hunterTaglinePrimary 1.45s ease 1.05s forwards;
+}
+
+.hunter-intro-tagline-secondary {
+    max-width: 30ch;
+    color: #cbd5e1;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+    animation: hunterTaglineSecondary 800ms ease 1.82s forwards;
+}
+
+@keyframes hunterWriteLetter {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(12px) scale(0.9);
+    }
+
+    55% {
+        opacity: 0.9;
+        filter: blur(3px);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes hunterTrailWrite {
+    0% {
+        opacity: 0.3;
+        transform: scaleX(0);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+
+    100% {
+        opacity: 0.82;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes hunterTaglinePrimary {
+    0%, 20% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+        filter: blur(6px);
+    }
+
+    40%, 72% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-8px) scale(1.02);
+        filter: blur(8px);
+    }
+}
+
+@keyframes hunterTaglineSecondary {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes hunterFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hunterBeamFloat {
+    0%, 100% {
+        opacity: 0.18;
+        transform: translateY(0) skewX(-16deg);
+    }
+
+    50% {
+        opacity: 0.34;
+        transform: translateY(12px) skewX(-16deg);
+    }
+}
+
+@keyframes hunterOrbFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(18px, -16px, 0) scale(1.08);
+    }
+}
+
+@keyframes hunterParticleFloat {
+    0%, 100% {
+        opacity: 0.2;
+        transform: translate3d(0, 0, 0) scale(0.92);
+    }
+
+    50% {
+        opacity: 0.84;
+        transform: translate3d(0, -24px, 0) scale(1.08);
+    }
+}
+
+@keyframes hunterLinePulse {
+    0%, 100% {
+        opacity: 0.18;
+        transform: scaleX(0.92);
+    }
+
+    50% {
+        opacity: 0.52;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes hunterGridDrift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, 42px, 0);
+    }
+}
+
+@media (max-width: 767px) {
+    .hunter-intro-overlay {
+        inset: var(--navbar-height, 64px) 0 0;
+    }
+
+    .hunter-intro-skip {
+        top: 14px;
+        right: 14px;
+    }
+
+    .hunter-intro-content {
+        padding: 36px 18px;
+    }
+}
+
